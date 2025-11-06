@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost and Found System - CC203</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004d80;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #aaa;
+    }
+    h2 {
+      color: #004d80;
+      border-bottom: 2px solid #004d80;
+      padding-bottom: 5px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #004d80;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #0066aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      padding: 8px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background-color: #004d80;
+      color: white;
+    }
+    .actions button {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>Lost and Found System - CC203</header>
+
+  <div class="container">
+    <h2>Report Lost or Found Item</h2>
+    <form action="/add" method="POST">
+      <label>Item Name:</label>
+      <input type="text" name="itemName" required>
+
+      <label>Type:</label>
+      <select name="itemType">
+        <option value="lost">Lost</option>
+        <option value="found">Found</option>
+      </select>
+
+      <label>Location:</label>
+      <input type="text" name="itemLocation" required>
+
+      <label>Description:</label>
+      <textarea name="itemDescription" rows="3" required></textarea>
+
+      <label>Date:</label>
+      <input type="date" name="itemDate" required>
+
+      <label>Contact Information:</label>
+      <input type="text" name="itemContact" placeholder="Enter your contact info" required>
+
+      <button type="submit">Submit Item</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <h2>All Reported Items</h2>
+    <a href="/matches"><button>View Matched Items</button></a>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item[0] }}</td>
+          <td>{{ item[1] }}</td>
+          <td>{{ item[2] }}</td>
+          <td>{{ item[3] }}</td>
+          <td>{{ item[4] }}</td>
+          <td>{{ item[5] }}</td>
+          <td>{{ item[6] }}</td>
+          <td>
+            {% if item[7] == 1 %}
+              ✅ Returned
+            {% else %}
+              ❌ Not Returned
+            {% endif %}
+          </td>
+          <td>
+            <form action="/edit/{{ item[0] }}" method="POST" style="display:inline-block">
+              <input type="text" name="newDescription" placeholder="New description" required>
+              <button type="submit">Edit</button>
+            </form>
+            <a href="/return/{{ item[0] }}"><button type="button">Mark Returned</button></a>
+            <a href="/delete/{{ item[0] }}"><button type="button">Delete</button></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
