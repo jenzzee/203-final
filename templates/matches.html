@@ -1,50 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Matched Items</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f3f3f3; margin: 0; }
-    header { background: #004d80; color: white; text-align: center; padding: 15px; font-size: 24px; }
-    .container {
-      width: 90%; max-width: 900px; margin: 30px auto;
-      background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #aaa;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    th, td { padding: 8px; border: 1px solid #ccc; text-align: left; }
-    th { background-color: #004d80; color: white; }
-  </style>
+    <title>Matches</title>
 </head>
 <body>
-  <header>Matched Lost and Found Items</header>
-  <div class="container">
-    <a href="/"><button>⬅ Back</button></a>
-    <table>
-      <thead>
-        <tr>
-          <th>Lost Item</th>
-          <th>Found Item</th>
-          <th>Location</th>
-          <th>Lost Contact</th>
-          <th>Found Contact</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% if matches %}
-          {% for lost, found in matches %}
-          <tr>
-            <td>{{ lost[1] }} ({{ lost[4] }})</td>
-            <td>{{ found[1] }} ({{ found[4] }})</td>
-            <td>{{ lost[3] }}</td>
-            <td>{{ lost[6] }}</td>
-            <td>{{ found[6] }}</td>
-          </tr>
-          {% endfor %}
-        {% else %}
-          <tr><td colspan="5">No matches found.</td></tr>
-        {% endif %}
-      </tbody>
-    </table>
-  </div>
+    <h2>Welcome, {{ session.username }}!</h2>
+    <a href="/logout">Logout</a>
+    <h3>Matched Items</h3>
+    {% if matches %}
+    <ul>
+        {% for lost, found in matches %}
+        <li><strong>Lost:</strong> {{ lost[1] }} | <strong>Found:</strong> {{ found[1] }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No matches found.</p>
+    {% endif %}
+    <a href="/">Back to Lost & Found</a>
 </body>
 </html>

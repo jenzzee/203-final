@@ -1,158 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lost and Found System - CC203</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f3f3;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background-color: #004d80;
-      color: white;
-      padding: 15px;
-      text-align: center;
-      font-size: 24px;
-      font-weight: bold;
-    }
-    .container {
-      width: 90%;
-      max-width: 900px;
-      margin: 30px auto;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px #aaa;
-    }
-    h2 {
-      color: #004d80;
-      border-bottom: 2px solid #004d80;
-      padding-bottom: 5px;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-      font-weight: bold;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-    }
-    button {
-      background-color: #004d80;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      margin-top: 15px;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    button:hover {
-      background-color: #0066aa;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
-    }
-    th, td {
-      padding: 8px;
-      border: 1px solid #ccc;
-      text-align: left;
-    }
-    th {
-      background-color: #004d80;
-      color: white;
-    }
-    .actions button {
-      margin-right: 5px;
-    }
-  </style>
+    <title>Lost & Found</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #007BFF;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header .user-info {
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        header a.logout-btn {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+            background-color: #dc3545;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        form button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #218838;
+        }
+
+        a.action-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            color: white;
+            margin-right: 5px;
+        }
+
+        a.delete-btn { background-color: #dc3545; }
+        a.return-btn { background-color: #ffc107; color: black; }
+    </style>
 </head>
 <body>
-  <header>Lost and Found System - CC203</header>
 
-  <div class="container">
-    <h2>Report Lost or Found Item</h2>
-    <form action="/add" method="POST">
-      <label>Item Name:</label>
-      <input type="text" name="itemName" required>
+<header>
+    <h1>Lost & Found System</h1>
+    <div class="user-info">
+        Logged in as: {{ session.username }}
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</header>
 
-      <label>Type:</label>
-      <select name="itemType">
-        <option value="lost">Lost</option>
-        <option value="found">Found</option>
-      </select>
-
-      <label>Location:</label>
-      <input type="text" name="itemLocation" required>
-
-      <label>Description:</label>
-      <textarea name="itemDescription" rows="3" required></textarea>
-
-      <label>Date:</label>
-      <input type="date" name="itemDate" required>
-
-      <label>Contact Information:</label>
-      <input type="text" name="itemContact" placeholder="Enter your contact info" required>
-
-      <button type="submit">Submit Item</button>
-    </form>
-  </div>
-
-  <div class="container">
-    <h2>All Reported Items</h2>
-    <a href="/matches"><button>View Matched Items</button></a>
+<main>
+    <h2>Items List</h2>
     <table>
-      <thead>
         <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Location</th>
-          <th>Description</th>
-          <th>Date</th>
-          <th>Contact</th>
-          <th>Status</th>
-          <th>Actions</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Contact</th>
+            <th>Returned</th>
+            <th>Actions</th>
         </tr>
-      </thead>
-      <tbody>
         {% for item in items %}
         <tr>
-          <td>{{ item[0] }}</td>
-          <td>{{ item[1] }}</td>
-          <td>{{ item[2] }}</td>
-          <td>{{ item[3] }}</td>
-          <td>{{ item[4] }}</td>
-          <td>{{ item[5] }}</td>
-          <td>{{ item[6] }}</td>
-          <td>
-            {% if item[7] == 1 %}
-              ✅ Returned
-            {% else %}
-              ❌ Not Returned
-            {% endif %}
-          </td>
-          <td>
-            <form action="/edit/{{ item[0] }}" method="POST" style="display:inline-block">
-              <input type="text" name="newDescription" placeholder="New description" required>
-              <button type="submit">Edit</button>
-            </form>
-            <a href="/return/{{ item[0] }}"><button type="button">Mark Returned</button></a>
-            <a href="/delete/{{ item[0] }}"><button type="button">Delete</button></a>
-          </td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+            <td>{{ item[3] }}</td>
+            <td>{{ item[4] }}</td>
+            <td>{{ item[5] }}</td>
+            <td>{{ item[6] }}</td>
+            <td>{{ 'Yes' if item[7] else 'No' }}</td>
+            <td>
+                <form action="/edit/{{ item[0] }}" method="post" style="display:inline-block;">
+                    <input type="text" name="newDescription" placeholder="New description">
+                    <button type="submit">Edit</button>
+                </form>
+                <a href="/delete/{{ item[0] }}" class="action-btn delete-btn">Delete</a>
+                {% if not item[7] %}
+                    <a href="/return/{{ item[0] }}" class="action-btn return-btn">Mark Returned</a>
+                {% endif %}
+            </td>
         </tr>
         {% endfor %}
-      </tbody>
     </table>
-  </div>
+
+    <h2>Add New Item</h2>
+    <form action="/add" method="post">
+        <input type="text" name="itemName" placeholder="Item Name" required>
+        <select name="itemType" required>
+            <option value="" disabled selected>-- Select Type --</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+        </select>
+        <input type="text" name="itemLocation" placeholder="Location" required>
+        <input type="text" name="itemDescription" placeholder="Description" required>
+        <input type="date" name="itemDate" required>
+        <input type="text" name="itemContact" placeholder="Contact Info">
+        <button type="submit">Add Item</button>
+    </form>
+</main>
+
 </body>
 </html>
