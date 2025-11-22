@@ -1,178 +1,222 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Lost & Found</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lost & Found Items</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome CDN for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
     <style>
-        /* General Styles */
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 0;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
-        header {
-            background-color: #007BFF;
-            color: white;
-            padding: 20px;
-            text-align: center;
+        .table-container {
+            margin-top: 40px;
         }
-
-        header h1 {
-            margin: 0;
-            font-size: 28px;
-        }
-
-        header .user-info {
-            margin-top: 5px;
-            font-size: 14px;
-        }
-
-        header a.logout-btn {
-            color: white;
-            margin-left: 15px;
-            text-decoration: none;
-            background-color: #dc3545;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 13px;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        h2 {
-            color: #333;
-        }
-
         table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 30px;
-            background-color: white;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
         }
-
-        table th, table td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-
-        table th {
-            background-color: #007BFF;
+        thead {
+            background: #0d6efd;
             color: white;
+            font-weight: 600;
         }
-
-        table tr:hover {
-            background-color: #f1f1f1;
+        tbody tr:hover {
+            background-color: #e9f0ff;
         }
-
-        form {
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
+        .badge-returned {
+            font-size: 0.9rem;
+            padding: 0.35em 0.7em;
         }
-
-        form input, form select, form button {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 14px;
-        }
-
-        form button {
-            background-color: #28a745;
+        footer {
+            margin-top: 50px;
+            padding: 15px 0;
+            background-color: #0d6efd;
             color: white;
-            border: none;
-            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
         }
-
-        form button:hover {
-            background-color: #218838;
+        .action-btns .btn {
+            font-size: 0.85rem;
+            min-width: 100px;
         }
-
-        a.action-btn {
-            padding: 5px 10px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-size: 13px;
-            color: white;
-            margin-right: 5px;
+        .action-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            justify-content: center;
         }
-
-        a.delete-btn { background-color: #dc3545; }
-        a.return-btn { background-color: #ffc107; color: black; }
+        @media (max-width: 768px) {
+            .table-responsive {
+                overflow-x: auto;
+            }
+            .action-btns {
+                justify-content: flex-start;
+            }
+        }
     </style>
 </head>
 <body>
-
-<header>
-    <h1>Lost & Found System</h1>
-    <div class="user-info">
-        Logged in as: {{ session.username }}
-        <a href="/logout" class="logout-btn">Logout</a>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="/">Lost & Found</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        {% if session.get('user_id') %}
+        <li class="nav-item">
+          <a class="nav-link" href="#">Hello, {{ session.get('username') }}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/logout">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="/login">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/register">Register</a>
+        </li>
+        {% endif %}
+      </ul>
     </div>
-</header>
+  </div>
+</nav>
 
-<main>
-    <h2>Items List</h2>
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>Type</th>
-            <th>Location</th>
-            <th>Description</th>
-            <th>Date</th>
-            <th>Contact</th>
-            <th>Returned</th>
-            <th>Actions</th>
-        </tr>
-        {% for item in items %}
-        <tr>
-            <td>{{ item[1] }}</td>
-            <td>{{ item[2] }}</td>
-            <td>{{ item[3] }}</td>
-            <td>{{ item[4] }}</td>
-            <td>{{ item[5] }}</td>
-            <td>{{ item[6] }}</td>
-            <td>{{ 'Yes' if item[7] else 'No' }}</td>
-            <td>
-                <form action="/edit/{{ item[0] }}" method="post" style="display:inline-block;">
-                    <input type="text" name="newDescription" placeholder="New description">
-                    <button type="submit">Edit</button>
+<div class="container table-container">
+    <h2 class="mb-4 text-center">Lost & Found Items</h2>
+
+    <!-- Add New Item Collapsible Form -->
+    <div class="mb-4">
+        <button class="btn btn-primary mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#addItemForm" aria-expanded="false" aria-controls="addItemForm">
+            <i class="fa-solid fa-plus"></i> Report Lost/Found Item
+        </button>
+        <div class="collapse" id="addItemForm">
+            <div class="card card-body shadow-sm">
+                <form action="/add" method="POST" class="row g-3">
+                    <div class="col-md-3">
+                        <input type="text" name="itemName" class="form-control" placeholder="Item Name" required>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="itemType" class="form-select" required>
+                            <option value="" disabled selected>Type</option>
+                            <option value="lost">Lost</option>
+                            <option value="found">Found</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" name="itemLocation" class="form-control" placeholder="Location" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="itemDescription" class="form-control" placeholder="Description" required>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" name="itemDate" class="form-control" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="itemContact" class="form-control" placeholder="Contact Info">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fa-solid fa-plus"></i> Add Item
+                        </button>
+                    </div>
                 </form>
-                <a href="/delete/{{ item[0] }}" class="action-btn delete-btn">Delete</a>
-                {% if not item[7] %}
-                    <a href="/return/{{ item[0] }}" class="action-btn return-btn">Mark Returned</a>
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+            </div>
+        </div>
+    </div>
 
-    <h2>Add New Item</h2>
-    <form action="/add" method="post">
-        <input type="text" name="itemName" placeholder="Item Name" required>
-        <select name="itemType" required>
-            <option value="" disabled selected>-- Select Type --</option>
-            <option value="lost">Lost</option>
-            <option value="found">Found</option>
-        </select>
-        <input type="text" name="itemLocation" placeholder="Location" required>
-        <input type="text" name="itemDescription" placeholder="Description" required>
-        <input type="date" name="itemDate" required>
-        <input type="text" name="itemContact" placeholder="Contact Info">
-        <button type="submit">Add Item</button>
-    </form>
-</main>
+    <!-- Search Bar -->
+    <div class="mb-3">
+        <form action="/" method="GET" class="d-flex">
+            <input type="text" name="query" class="form-control me-2" placeholder="Search by name, location, or type" value="{{ request.args.get('query', '') }}">
+            <button type="submit" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        </form>
+    </div>
+
+    <!-- Table of Items -->
+    <div class="table-responsive">
+        <table class="table table-striped align-middle text-center">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Contact</th>
+                    <th>Returned</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item[1] }}</td>
+                    <td class="text-capitalize">{{ item[2] }}</td>
+                    <td>{{ item[3] }}</td>
+                    <td>{{ item[4] }}</td>
+                    <td>{{ item[5] }}</td>
+                    <td>{{ item[6] }}</td>
+                    <td>
+                        {% if item[7] %}
+                        <span class="badge bg-success badge-returned">Returned</span>
+                        {% else %}
+                        <span class="badge bg-danger badge-returned">Not Returned</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-btns">
+                        <!-- Edit Form -->
+                        <form action="/edit/{{ item[0] }}" method="POST" class="d-flex gap-1">
+                            <input type="text" name="newDescription" placeholder="New description"
+                                class="form-control form-control-sm" required style="min-width: 120px;" />
+                            <button class="btn btn-success btn-sm" title="Edit description" type="submit">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </button>
+                        </form>
+
+                        <!-- Delete Button -->
+                        <a href="/delete/{{ item[0] }}" class="btn btn-danger btn-sm" title="Delete item"
+                           onclick="return confirm('Are you sure you want to delete this item?');">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </a>
+
+                        <!-- Mark Returned -->
+                        {% if not item[7] %}
+                        <a href="/return/{{ item[0] }}" class="btn btn-warning btn-sm" title="Mark as returned">
+                            <i class="fa-solid fa-check"></i> Mark Returned
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-muted">No items found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Lost & Found App. All rights reserved.
+</footer>
+
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
